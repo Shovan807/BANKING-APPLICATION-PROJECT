@@ -7,7 +7,7 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
 
-        // Load previously saved accounts
+
         List<Account> savedAccounts =
                 FileStorage.loadAccounts("accounts.txt");
 
@@ -15,7 +15,7 @@ public class Main {
 
         while (true) {
 
-            System.out.println("\n------ BANK MENU ------");
+            System.out.println("\n BANK MENU ");
             System.out.println("1. Open account");
             System.out.println("2. Deposit");
             System.out.println("3. Withdraw");
@@ -176,7 +176,7 @@ public class Main {
 
 
                 case 7: {
-                    // Save accounts before exiting
+                    // save accounts before exiting the bankk....
                     FileStorage.saveAccounts(
                             bank.listAccounts(), "accounts.txt"
                     );

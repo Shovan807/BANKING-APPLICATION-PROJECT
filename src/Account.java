@@ -21,9 +21,7 @@ public class Account {
         this.balance = balance;
     }
 
-    public Account() {
 
-    }
 
     public boolean deposit(double amount) {
 
