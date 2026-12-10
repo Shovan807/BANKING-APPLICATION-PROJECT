@@ -3,9 +3,27 @@ import java.util.List;
 
 public class Bank {
 
-    ArrayList<Account> accountList = new ArrayList<>();
-
+    private List<Account> accountList;
     private int nextAccountNumber = 1001;
+
+    public Bank(List<Account> accounts) {
+
+        accountList = new ArrayList<>(accounts);
+
+        for (Account account : accountList) {
+
+            try {
+                int number = Integer.parseInt(account.getAccountNumber());
+
+                if (number >= nextAccountNumber) {
+                    nextAccountNumber = number + 1;
+                }
+
+            } catch (NumberFormatException e) {
+                // Ignore non-numeric account numbers.
+            }
+        }
+    }
 
     public Account openAccount(String name, AccountType accountType) {
 
@@ -25,14 +43,14 @@ public class Bank {
         for (Account account : accountList) {
 
             if (account.getAccountNumber().equals(accountNumber)) {
-                return account;
+      return account;
             }
         }
 
         return null;
     }
 
-    public ArrayList<Account> listAccounts() {
+    public List<Account> listAccounts() {
         return accountList;
     }
 }

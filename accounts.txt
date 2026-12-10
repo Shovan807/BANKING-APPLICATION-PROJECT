@@ -1,0 +1,2 @@
+1001,shovan paria,4.0,CURRENT
+1002,soumya routh,5010.0,SAVINGS
